@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnostic IA Express</title>
+  <meta name="description" content="Évaluez la maturité IA de votre entreprise en 5 minutes et recevez vos priorités d'action." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__bg"></div>
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <span class="eyebrow">Outil de lead generation</span>
+        <h1>Faites découvrir à vos prospects leur <span>niveau de maturité IA</span> en 5 minutes</h1>
+        <p class="hero__text">
+          Une landing page d'autoévaluation claire, premium et prête à déployer sur Vercel.
+          À la fin du diagnostic, le visiteur reçoit son score, ses priorités et un appel à l'action pour réserver un rendez-vous.
+        </p>
+        <div class="hero__actions">
+          <a href="#diagnostic" class="btn btn--primary">Lancer le diagnostic</a>
+          <a href="#benefices" class="btn btn--secondary">Voir les bénéfices</a>
+        </div>
+        <ul class="hero__trust">
+          <li>✔ Autoévaluation guidée</li>
+          <li>✔ Score immédiat</li>
+          <li>✔ Capture de leads</li>
+          <li>✔ Déploiement simple</li>
+        </ul>
+      </div>
+      <aside class="hero__card card">
+        <div class="score-ring">
+          <div class="score-ring__value">5 min</div>
+        </div>
+        <h3>Ce que votre prospect obtient</h3>
+        <ul>
+          <li>Un score global sur 100</li>
+          <li>Une lecture par pilier</li>
+          <li>3 recommandations prioritaires</li>
+          <li>Une invitation à prendre rendez-vous</li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="benefices">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Pourquoi ça convertit</span>
+          <h2>Une mécanique simple pour générer des leads qualifiés</h2>
+        </div>
+        <div class="grid grid--3">
+          <article class="card feature-card">
+            <div class="feature-card__icon">1</div>
+            <h3>Attirer</h3>
+            <p>Une promesse forte dès la landing page : mesurer rapidement sa maturité IA et identifier ses priorités.</p>
+          </article>
+          <article class="card feature-card">
+            <div class="feature-card__icon">2</div>
+            <h3>Qualifier</h3>
+            <p>Les réponses permettent de comprendre le niveau d'avancement, les blocages et l'urgence du besoin.</p>
+          </article>
+          <article class="card feature-card">
+            <div class="feature-card__icon">3</div>
+            <h3>Convertir</h3>
+            <p>Le résultat mène naturellement à un CTA de rendez-vous ou de débrief personnalisé.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="diagnostic">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Diagnostic</span>
+          <h2>Évaluez votre maturité IA</h2>
+          <p>Répondez à quelques questions pour obtenir une vision claire de votre niveau actuel.</p>
+        </div>
+
+        <div class="card quiz-shell">
+          <div class="quiz-topbar">
+            <div>
+              <strong>Progression</strong>
+              <span id="progressLabel">0 / 12 réponses</span>
+            </div>
+            <div class="progress">
+              <div class="progress__bar" id="progressBar"></div>
+            </div>
+          </div>
+
+          <div id="questions" class="questions"></div>
+
+          <div class="quiz-actions">
+            <button class="btn btn--secondary" id="resetBtn" type="button">Réinitialiser</button>
+            <button class="btn btn--primary" id="scoreBtn" type="button">Calculer mon score</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="resultSection">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Résultat</span>
+          <h2>Votre niveau et vos prochaines actions</h2>
+        </div>
+
+        <div class="grid result-grid">
+          <article class="card result-card main-result">
+            <div class="result-score" id="globalScore">--</div>
+            <p class="result-label">Score global / 100</p>
+            <h3 id="maturityTitle">Complétez le diagnostic pour voir votre résultat</h3>
+            <p id="maturityText">Votre niveau apparaîtra ici avec un débrief clair et actionnable.</p>
+            <div class="pill-row" id="personaPills"></div>
+          </article>
+
+          <article class="card result-card">
+            <h3>Lecture par pilier</h3>
+            <div id="pillarScores" class="pillar-scores"></div>
+          </article>
+        </div>
+
+        <article class="card recommendations-card">
+          <h3>Vos 3 priorités</h3>
+          <div id="recommendations" class="recommendations empty-state">
+            Répondez au diagnostic pour obtenir des recommandations personnalisées.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--cta" id="leadSection">
+      <div class="container cta-layout">
+        <div>
+          <span class="eyebrow">Call to action</span>
+          <h2>Recevez votre débrief personnalisé</h2>
+          <p>
+            Laissez vos coordonnées pour récupérer votre synthèse et proposer un échange de 30 minutes.
+          </p>
+        </div>
+
+        <form class="card lead-form" id="leadForm">
+          <div class="form-grid">
+            <label>
+              Prénom
+              <input type="text" id="firstName" placeholder="Olivier" required />
+            </label>
+            <label>
+              Nom
+              <input type="text" id="lastName" placeholder="Dupont" required />
+            </label>
+            <label>
+              Email professionnel
+              <input type="email" id="email" placeholder="nom@entreprise.fr" required />
+            </label>
+            <label>
+              Société
+              <input type="text" id="company" placeholder="Nom de la société" required />
+            </label>
+          </div>
+
+          <label>
+            Votre enjeu principal
+            <textarea id="challenge" rows="4" placeholder="Ex : cadrer nos cas d'usage IA et prioriser un plan d'action."></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit">Obtenir mon débrief</button>
+            <a class="btn btn--secondary" id="ctaLink" href="https://calendly.com/" target="_blank" rel="noreferrer">Réserver un rendez-vous</a>
+          </div>
+
+          <p class="form-note">
+            Démo statique prête pour Vercel. Le formulaire peut être relié ensuite à Formspree, HubSpot ou un CRM.
+          </p>
+          <p class="success-message" id="formMessage"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <strong id="brandName">Votre Marque</strong>
+        <p>Diagnostic IA lead gen prêt à personnaliser.</p>
+      </div>
+      <a href="#top" class="footer__link">Revenir en haut</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
